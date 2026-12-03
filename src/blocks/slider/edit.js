@@ -29,6 +29,7 @@ import './editor.scss';
 export default function Edit( { clientId, attributes, setAttributes } ) {
 	const {
 		showNavigation,
+		arrowPlacement,
 		showPagination,
 		effect,
 		autoplay,
@@ -206,6 +207,19 @@ export default function Edit( { clientId, attributes, setAttributes } ) {
 							setAttributes( { showNavigation: v } )
 						}
 					/>
+					{ showNavigation && layout === 'overlay' && (
+						<SelectControl
+							label={ __( 'Arrow placement', 'goodblocks' ) }
+							value={ arrowPlacement }
+							options={ [
+								{ label: __( 'Default position', 'goodblocks' ), value: 'default' },
+								{ label: __( 'At the edges', 'goodblocks' ), value: 'edges' },
+							] }
+							onChange={ ( value ) =>
+								setAttributes( { arrowPlacement: value } )
+							}
+						/>
+					) }
 					<ToggleControl
 						label={ __( 'Show Pagination Dots', 'goodblocks' ) }
 						checked={ showPagination }

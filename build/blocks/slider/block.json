@@ -24,6 +24,14 @@
       "type": "boolean",
       "default": false
     },
+    "arrowPlacement": {
+      "type": "string",
+      "enum": [
+        "default",
+        "edges"
+      ],
+      "default": "default"
+    },
     "showPagination": {
       "type": "boolean",
       "default": false
